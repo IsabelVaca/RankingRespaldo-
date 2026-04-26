@@ -19,24 +19,29 @@
     <!--Barra de búsqueda-->
 
     <div class="container-fluid">
-    <div class="row">
-        <div class="col-9 mb-3">
-            <div class="search-container position-relative">
-                <form class="d-flex align-items-center">
-                    <svg class="search-icon" ...></svg>
+        <div class="row">
+            <div class="col-9 mb-3">
 
-                    <input class="form-control search-input ps-5"
-                           type="search"
-                           placeholder="Buscar usuarios...">
+            @using (Html.BeginForm("Ranking", "Home", FormMethod.Get))
+    {
+                <div class="search-container position-relative d-flex align-items-center">
+                   
+                        <svg class="search-icon" ...></svg>
 
-                    <button class="btn btn-search ms-2">
-                        Buscar
-                    </button>
-                </form>
+                        <input class="form-control search-input ps-5"
+                            type="search"
+                            name="query"
+                            placeholder="Buscar usuarios...">
+
+                        <button class=" btn btn-search ms-2" type="submit">
+                            Buscar
+                        </button>
+                    
+                </div>
+                }
             </div>
         </div>
     </div>
-</div>
     
 
 
@@ -50,17 +55,17 @@
 
             @if(Model?.Usuarios != null)
             {
-                @foreach(var usuario in Model.Usuarios)
+                @for(int i = 0; i < Model.Usuarios.Count && i < 100; i++)
                 {
                     <div class="card p-2 mb-2 border-light rounded-4" style="background: #9ec8ef;">
                         <div class="d-flex align-items-center justify-content-between">
                             <div class="d-flex align-items-center gap-3 w-100">
                                 <img src="usuario.jpg" class="rounded-circle" width="50">
                                 <div>
-                                    <h6 class="mb-0">@usuario.userName</h6>
-                                    <small class="text-muted">@usuario.Puntos puntos</small>
+                                    <h6 class="mb-0 ">@Model.Usuarios[i].userName</h6>
+                                    <small class="text-muted">@Model.Usuarios[i].Puntos puntos</small>
                                 </div>
-                                <span class="text-muted ms-auto fs-6">TOP @usuario.Posicion</span>
+                                <span class="text-muted ms-auto fs-6">TOP @Model.Usuarios[i].Posicion</span>
                             </div>
                         </div>
                     </div>
@@ -84,14 +89,10 @@
                 </div>
             }
 
-            <!--Botón para cargar más ranks-->
-            <div class ="container col-12 mt-3 ">
-                       <button type="button" class="btn btn-primary btn-lg btn-block boton_2 col-12 shadow">Ver más</button>
-         </div>
+            
+            
         </div>
 
-        <!--Botón para cargar más ranks-->
-         
 
         <!--contenedores de la derecha (posicion usuario, guia de puntos)-->
         <div class="col-3 d-flex flex-column">
