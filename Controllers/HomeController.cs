@@ -35,7 +35,7 @@ public class HomeController : Controller
         return View();
     }
 
-    public IActionResult Ranking()
+    public IActionResult Ranking(string query)
     {
         //lista de ranking
         var lista_usuarios_ranking = new List<UsuarioRankingViewModel>
@@ -74,9 +74,18 @@ public class HomeController : Controller
         //simular por mientras 
         int usuarioId = 2;
 
-        //obtener por medio del id de la sesión
-        var usuario_actual = lista_ranking_ordenada.Find(u => u.Id == usuarioId);
+        var usuario_actual = lista_ranking_ordenada
+            .FirstOrDefault(u => u.Id == usuarioId);
 
+        
+        if (!string.IsNullOrEmpty(query))
+        {
+            lista_ranking_ordenada = lista_ranking_ordenada
+                .Where(u => u.userName.ToLower().Contains(query.ToLower()))
+                .ToList();
+        }
+
+       
         //regresar datos a la vista 
         var datos = new RankingViewModel
         {
